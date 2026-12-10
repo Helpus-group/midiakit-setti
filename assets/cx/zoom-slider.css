@@ -1,0 +1,16 @@
+/* Zoom Slider · cx-zsl */
+.cx-zsl { --cx-zsl-tx: #fff; position: relative; }
+.cx-zsl-palco { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.cx-zsl-item { position: absolute; inset: 0; overflow: hidden; clip-path: inset(30% 34% round 24px); will-change: clip-path; }
+.cx-zsl-item > img, .cx-zsl-item > video, .cx-zsl-vazio { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.cx-zsl-vazio { background: linear-gradient(135deg, var(--acento), var(--fundo-2)); }
+.cx-zsl.vazio-solido .cx-zsl-vazio { background: #2e2e2e; }
+.cx-zsl-txt { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; padding: 20px; color: var(--cx-zsl-tx); background: radial-gradient(ellipse at center, rgb(0 0 0 / .35), transparent 70%); }
+.cx-zsl-txt h3 { margin: 0; font: 700 clamp(30px, 6vw, 88px)/.95 var(--fonte-titulo); letter-spacing: -.03em; text-shadow: 0 4px 30px rgb(0 0 0 / .4); }
+.cx-zsl-txt p { margin: 0; font-size: clamp(14px, 1.4vw, 18px); opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .5s var(--ease); }
+.cx-zsl-item.is-cheio:hover .cx-zsl-txt p, .cx-zsl.txt-fixo .cx-zsl-item.is-cheio .cx-zsl-txt p { opacity: .9; transform: none; }
+.cx-zsl-sub { position: absolute; left: 0; right: 0; bottom: 6vh; margin: 0; text-align: center; font: 500 12px/1 var(--fonte-texto); letter-spacing: .2em; text-transform: uppercase; color: var(--texto-suave); pointer-events: none; }
+.cx-zsl.is-estatico .cx-zsl-palco { position: static; height: auto; display: grid; gap: 16px; }
+.cx-zsl.is-estatico .cx-zsl-item { position: relative; aspect-ratio: 16 / 9; clip-path: none; border-radius: var(--raio); }
+.cx-zsl.is-estatico .cx-zsl-txt p { opacity: .9; transform: none; }
+.cx-zsl.is-estatico .cx-zsl-sub { display: none; }

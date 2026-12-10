@@ -1,0 +1,11 @@
+/* Image Path Effect · cx-image-path-effect */
+.cx-image-path-effect { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; touch-action: pan-y; }
+.cx-image-path-effect.sem-cursor { cursor: none; }
+.cx-ipe-camada { position: absolute; inset: 0; pointer-events: none; }
+.cx-ipe-camada img {
+  position: absolute; object-fit: cover; border-radius: var(--cx-ipe-raio, 6px);
+  transform: scale(0); opacity: 0;
+  transition: transform .6s cubic-bezier(.175, .885, .32, 1.275), opacity .4s;
+}
+.cx-ipe-camada img.is-visivel { transform: scale(1); opacity: 1; }
+.cx-ipe-conteudo { position: relative; z-index: 50; pointer-events: none; text-align: center; padding: 20px; }
