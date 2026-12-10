@@ -252,6 +252,20 @@
     vm.setAttribute("aria-expanded", ab); vm.textContent = ab ? "Ver menos ↑" : "Ver mais ↓";
   });
 
+  /* ---------- rodapé: fotos se revelando sozinhas quando o mouse não está lá ---------- */
+  var rastro = $('.rod-rastro [data-cx="image-path-effect"]');
+  if (rastro && !calmo) {
+    var dentro = false, visivel = false;
+    rastro.addEventListener("pointerenter", function () { dentro = true; });
+    rastro.addEventListener("pointerleave", function () { dentro = false; });
+    new IntersectionObserver(function (e) { visivel = e[0].isIntersecting; }).observe(rastro);
+    setInterval(function () {
+      if (dentro || !visivel || innerWidth <= 860) return;
+      var r = rastro.getBoundingClientRect();
+      rastro.dispatchEvent(new PointerEvent("pointermove", { clientX: r.left + 100 + Math.random() * (r.width - 200), clientY: r.top + 110 + Math.random() * (r.height - 220) }));
+    }, 420);
+  }
+
   /* ---------- rodapé: cartão com fotos trocando ---------- */
   var rc = $(".rod-card-fotos");
   if (rc) {
